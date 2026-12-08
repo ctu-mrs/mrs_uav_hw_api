@@ -784,7 +784,7 @@ void HwApiManager::timerStatus() {
   publishStatus(status);
 
   if (!status.connected) {
-    error_publisher_->addGeneralError(error_type_t::not_connected, "not connected");
+    error_publisher_->addGeneralError(error_type_t::not_connected, "FCU is not connected");
   }
 
   if (status.connected) {

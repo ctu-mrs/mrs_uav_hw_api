@@ -55,7 +55,8 @@ struct CommonHandlers_t
   getWorldFrameName_t getWorldFrameName;
 
   /**
-   * @brief The HwApiManager's ErrorPublisher, the plugin reports through error_publisher->createComponent(<plugin name>).
+   * @brief The HwApiManager's ErrorPublisher. The plugin reports through error_publisher->createComponent("main"): its errors are published
+   * in the HwApiManager.main element, which the rest of the system waits for, with an error store of its own (its ids don't collide with the manager's).
    */
   std::shared_ptr<mrs_lib::errorgraph::ErrorPublisher> error_publisher;
 };
