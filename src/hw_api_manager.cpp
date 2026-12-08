@@ -119,7 +119,7 @@ private:
     not_connected,
   };
 
-  std::unique_ptr<mrs_lib::errorgraph::ErrorPublisher> error_publisher_;
+  std::shared_ptr<mrs_lib::errorgraph::ErrorPublisher> error_publisher_;
 
   // | ---------------------- param loader ---------------------- |
 
@@ -285,7 +285,7 @@ void HwApiManager::initialize() {
 
   shutdown_callback_handle_ = rclcpp::contexts::get_global_default_context()->add_on_shutdown_callback([this]() { this->shutdown(); });
 
-  error_publisher_ = std::make_unique<mrs_lib::errorgraph::ErrorPublisher>(node_, clock_, "HwApiManager", "main");
+  error_publisher_ = std::make_shared<mrs_lib::errorgraph::ErrorPublisher>(node_, clock_, "HwApiManager", "main");
 
   // | ----------------------- load params ---------------------- |
 
@@ -446,6 +446,8 @@ void HwApiManager::initialize() {
   common_handlers_ = std::make_shared<mrs_uav_hw_api::CommonHandlers_t>();
 
   common_handlers_->main_param_loader = param_loader_;
+
+  common_handlers_->error_publisher = error_publisher_;
 
   common_handlers_->getUavName        = std::bind(&HwApiManager::getUavName, this);
   common_handlers_->getBodyFrameName  = std::bind(&HwApiManager::getBodyFrameName, this);
@@ -782,7 +784,7 @@ void HwApiManager::timerStatus() {
   publishStatus(status);
 
   if (!status.connected) {
-    error_publisher_->addGeneralError(error_type_t::not_connected, "not connected");
+    error_publisher_->addGeneralError(error_type_t::not_connected, "FCU is not connected");
   }
 
   if (status.connected) {
