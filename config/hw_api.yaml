@@ -7,7 +7,7 @@ mrs_uav_hw_api:
 
   timers:
     status:
-      rate: 1.0 # [Hz]
+      rate: 2.0 # [Hz], above the 1 Hz errorgraph publishing, so "FCU is not connected" doesn't flicker
     capabilities:
       rate: 1.0 # [Hz]
 
