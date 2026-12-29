@@ -4,6 +4,7 @@
 
 #include <mrs_uav_hw_api/publishers.h>
 #include <mrs_lib/param_loader.h>
+#include <mrs_lib/errorgraph/error_publisher.h>
 #include <mrs_msgs/msg/hw_api_capabilities.hpp>
 
 namespace mrs_uav_hw_api
@@ -52,6 +53,12 @@ struct CommonHandlers_t
    * @brief Method for obtaining the world-frame for marking the flight-controller's data, e.g., the position of the UAV in the flight-controllers frame.
    */
   getWorldFrameName_t getWorldFrameName;
+
+  /**
+   * @brief The HwApiManager's ErrorPublisher. The plugin reports through error_publisher->createComponent("main"): its errors are published
+   * in the HwApiManager.main element, which the rest of the system waits for, with an error store of its own (its ids don't collide with the manager's).
+   */
+  std::shared_ptr<mrs_lib::errorgraph::ErrorPublisher> error_publisher;
 };
 
 } // namespace mrs_uav_hw_api
